@@ -194,6 +194,9 @@
     .gallery-grid figure:hover img {
         filter: brightness(0.75);
     }
+    body.modal-open {
+        overflow: hidden;
+    }
 </style>
 <section class="px-6 py-10 md:px-12 md:py-16 lg:px-16">
     <!-- Masonry layout: images keep their original aspect ratio and wrap within the container -->
@@ -382,12 +385,14 @@
         document.getElementById('imageModal').style.display = 'flex';
         document.getElementById('modalImage').src = fullResImageSrc; // Load full-resolution image
         currentIndex = index;
+        document.body.classList.add('modal-open'); // Lock background scroll
         document.addEventListener('keydown', handleKeydown); // Add event listener for key navigation
     }
 
     // Close the modal and remove the keydown listener
     function closeModal() {
         document.getElementById('imageModal').style.display = 'none';
+        document.body.classList.remove('modal-open'); // Restore background scroll
         document.removeEventListener('keydown', handleKeydown);
     }
 
