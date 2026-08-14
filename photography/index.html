@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bnjmn.schwn.com</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@1.14.1/dist/full.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #0a0a0a;
+            --muted: rgba(10, 10, 10, 0.45);
+        }
+        html.dark {
+            --bg: #0a0a0a;
+            --fg: #f5f5f5;
+            --muted: rgba(245, 245, 245, 0.45);
+        }
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background-color: var(--bg);
+            color: var(--fg);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .brand {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+        }
+        .muted {
+            color: var(--muted);
+        }
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            border: none;
+            background: none;
+            padding: 0;
+            cursor: pointer;
+            color: inherit;
+            outline: none;
+        }
+        .theme-toggle:focus,
+        .theme-toggle:focus-visible,
+        .theme-toggle:active {
+            outline: none;
+            box-shadow: none;
+        }
+        .theme-toggle svg {
+            width: 1.1em;
+            height: 1.1em;
+        }
+        /* Ensure the menu items are hidden by default and appear on menu toggle */
+        .menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95); /* Semi-transparent background */
+            z-index: 50;
+            overflow: auto;
+            padding-top: 60px; /* To account for the height of the header */
+            transition: opacity 0.3s ease;
+        }
+        .menu-active {
+            display: block;
+        }
+        /* Basic styles for the burger menu */
+        .burger-menu {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+        }
+        /* This rule has the same specificity as Tailwind's .md\:hidden and loads after it,
+           so it would otherwise win the cascade and keep the burger visible on desktop. */
+        @media (min-width: 768px) {
+            .burger-menu {
+                display: none;
+            }
+        }
+        .burger-menu div {
+            background: var(--fg);
+            height: 3px;
+            width: 30px;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+        .burger-menu.active div:nth-child(1) {
+            transform: rotate(45deg) translateY(7px);
+        }
+        .burger-menu.active div:nth-child(2) {
+            opacity: 0;
+        }
+        .burger-menu.active div:nth-child(3) {
+            transform: rotate(-45deg) translateY(-7px);
+        }
+        /* Menu items styling */
+        .menu ul {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            list-style-type: none;
+            padding: 0;
+        }
+        .menu ul li {
+            margin: 20px 0;
+        }
+        .menu ul li a,
+        .menu ul li button {
+            font-family: 'Space Mono', monospace;
+            color: white;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .menu ul li a:hover,
+        .menu ul li button:hover {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header: inline nav on tablet/desktop, burger menu on mobile -->
+    <header class="px-6 py-6 md:px-12 md:py-8 flex justify-between items-center">
+        <h1 class="brand text-xl md:text-2xl tracking-tight"><a href="/">bnjmn.schwn.com</a></h1>
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="/about/" class="text-sm tracking-wide opacity-60 hover:opacity-100 transition-opacity duration-200">About</a>
+            <a href="/photography/" class="text-sm tracking-wide opacity-60 hover:opacity-100 transition-opacity duration-200">Photography</a>
+            <button type="button" class="theme-toggle text-sm tracking-wide opacity-60 hover:opacity-100 transition-opacity duration-200"></button>
+        </nav>
+        <div class="burger-menu" id="burgerMenu">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </header>
+
+    <!-- Full-Screen Menu -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/photography/">Photography</a></li>
+            <li><button type="button" class="theme-toggle"></button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+<style>
+    /* Tailwind 2.x has no columns-/break-inside-* utilities, so the masonry layout is done in plain CSS */
+    .gallery-grid {
+        column-count: 2;
+        column-gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+        .gallery-grid { column-count: 2; }
+    }
+    @media (min-width: 768px) {
+        .gallery-grid { column-count: 3; }
+    }
+    @media (min-width: 1024px) {
+        .gallery-grid { column-count: 5; column-gap: 1.25rem; }
+    }
+    .gallery-grid figure {
+        break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+        margin: 0 0 0.5rem;
+        overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+        .gallery-grid figure { margin-bottom: 1.25rem; }
+    }
+    .gallery-grid figure img {
+        display: block;
+        transition: filter 0.4s ease;
+    }
+    .gallery-grid figure:hover img {
+        filter: brightness(0.75);
+    }
+</style>
+<section class="px-6 py-10 md:px-12 md:py-16 lg:px-16">
+    <!-- Masonry layout: images keep their original aspect ratio and wrap within the container -->
+    <div class="gallery-grid">
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-01.jpg"
+                    alt="BS-01.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-01.jpg', 0)"
+                    data-index="0"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-02.jpg"
+                    alt="BS-02.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-02.jpg', 1)"
+                    data-index="1"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-03.jpg"
+                    alt="BS-03.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-03.jpg', 2)"
+                    data-index="2"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-04.jpg"
+                    alt="BS-04.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-04.jpg', 3)"
+                    data-index="3"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-05.jpg"
+                    alt="BS-05.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-05.jpg', 4)"
+                    data-index="4"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-06.jpg"
+                    alt="BS-06.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-06.jpg', 5)"
+                    data-index="5"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-07.jpg"
+                    alt="BS-07.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-07.jpg', 6)"
+                    data-index="6"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-08.jpg"
+                    alt="BS-08.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-08.jpg', 7)"
+                    data-index="7"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-09.jpg"
+                    alt="BS-09.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-09.jpg', 8)"
+                    data-index="8"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-10.jpg"
+                    alt="BS-10.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-10.jpg', 9)"
+                    data-index="9"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-11.jpg"
+                    alt="BS-11.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-11.jpg', 10)"
+                    data-index="10"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-12.jpg"
+                    alt="BS-12.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-12.jpg', 11)"
+                    data-index="11"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-13.jpg"
+                    alt="BS-13.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-13.jpg', 12)"
+                    data-index="12"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-14.jpg"
+                    alt="BS-14.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-14.jpg', 13)"
+                    data-index="13"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-15.jpg"
+                    alt="BS-15.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-15.jpg', 14)"
+                    data-index="14"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-16.jpg"
+                    alt="BS-16.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-16.jpg', 15)"
+                    data-index="15"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-17.jpg"
+                    alt="BS-17.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-17.jpg', 16)"
+                    data-index="16"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-18.jpg"
+                    alt="BS-18.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-18.jpg', 17)"
+                    data-index="17"
+                >
+            </figure>
+    </div>
+
+    <!-- Full-Screen Modal -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center hidden py-12 px-8">
+        <button class="absolute top-4 right-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="closeModal()">×</button>
+        <img id="modalImage" src="" alt="Full Screen Image" class="max-w-full max-h-full" style="max-height: calc(100vh - 6rem);">
+        <!-- Navigation Arrows -->
+        <button id="prevArrow" class="absolute left-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="showPrevImage()">‹</button>
+        <button id="nextArrow" class="absolute right-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="showNextImage()">›</button>
+    </div>
+</section>
+
+<script>
+    let images = Array.from(document.querySelectorAll('.gallery-grid img')); // Collect all images in the gallery
+    let currentIndex = 0; // Track the current index
+    let imagePaths = images.map(img => img.getAttribute('onclick').match(/'([^']+)'/)[1]); // Extract full-res paths from onclick
+
+    // Open the modal and display the clicked full-resolution image
+    function openModal(fullResImageSrc, index) {
+        document.getElementById('imageModal').style.display = 'flex';
+        document.getElementById('modalImage').src = fullResImageSrc; // Load full-resolution image
+        currentIndex = index;
+        document.addEventListener('keydown', handleKeydown); // Add event listener for key navigation
+    }
+
+    // Close the modal and remove the keydown listener
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+        document.removeEventListener('keydown', handleKeydown);
+    }
+
+    // Show the previous image
+    function showPrevImage() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        document.getElementById('modalImage').src = imagePaths[currentIndex];
+    }
+
+    // Show the next image
+    function showNextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        document.getElementById('modalImage').src = imagePaths[currentIndex];
+    }
+
+    // Handle arrow key navigation inside the modal
+    function handleKeydown(event) {
+        if (event.key === 'ArrowRight') {
+            showNextImage();
+        } else if (event.key === 'ArrowLeft') {
+            showPrevImage();
+        } else if (event.key === 'Escape') {
+            closeModal();
+        }
+    }
+</script>
+    </main>
+
+    <!-- Optional Footer -->
+    <footer class="px-6 py-10 md:px-12 text-center">
+        <p class="text-xs tracking-wide muted">&copy; bnjmn.schwn.com</p>
+    </footer>
+
+    <!-- JavaScript for Burger Menu -->
+    <script>
+        // Theme toggle: reads saved preference, falls back to OS setting, persists changes
+        (function () {
+            const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>';
+            const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+
+            const root = document.documentElement;
+            const toggles = document.querySelectorAll('.theme-toggle');
+            const stored = localStorage.getItem('theme');
+            let theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+            function applyTheme(next) {
+                theme = next;
+                root.classList.toggle('dark', theme === 'dark');
+                toggles.forEach((toggle) => {
+                    toggle.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+                    toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+                });
+            }
+
+            toggles.forEach((toggle) => {
+                toggle.addEventListener('click', () => {
+                    applyTheme(theme === 'dark' ? 'light' : 'dark');
+                    localStorage.setItem('theme', theme);
+                });
+            });
+
+            applyTheme(theme);
+        })();
+
+        const burgerMenu = document.getElementById('burgerMenu');
+        const menu = document.getElementById('menu');
+
+        function toggleMenu() {
+            burgerMenu.classList.toggle('active');
+            menu.classList.toggle('menu-active');
+        }
+
+        burgerMenu.addEventListener('click', toggleMenu);
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                if (menu.classList.contains('menu-active')) {
+                    toggleMenu();  // Close menu if open
+                }
+            }
+        });
+
+        // Optional: Close menu when clicking outside of it
+        document.addEventListener('click', (event) => {
+            if (!menu.contains(event.target) && !burgerMenu.contains(event.target) && menu.classList.contains('menu-active')) {
+                toggleMenu();  // Close menu if clicked outside
+            }
+        });
+    </script>
+</body>
+</html>

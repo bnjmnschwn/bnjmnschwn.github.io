@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    /* Tailwind 2.x has no columns-/break-inside-* utilities, so the masonry layout is done in plain CSS */
+    .gallery-grid {
+        column-count: 2;
+        column-gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+        .gallery-grid { column-count: 2; }
+    }
+    @media (min-width: 768px) {
+        .gallery-grid { column-count: 3; }
+    }
+    @media (min-width: 1024px) {
+        .gallery-grid { column-count: 5; column-gap: 1.25rem; }
+    }
+    .gallery-grid figure {
+        break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+        margin: 0 0 0.5rem;
+        overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+        .gallery-grid figure { margin-bottom: 1.25rem; }
+    }
+    .gallery-grid figure img {
+        display: block;
+        transition: filter 0.4s ease;
+    }
+    .gallery-grid figure:hover img {
+        filter: brightness(0.75);
+    }
+</style>
+<section class="px-6 py-10 md:px-12 md:py-16 lg:px-16">
+    <!-- Masonry layout: images keep their original aspect ratio and wrap within the container -->
+    <div class="gallery-grid">
+        {% for image in images %}
+            <figure>
+                <img
+                    src="/static/thumbnails/{{ image }}"
+                    alt="{{ image }}"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/{{ image }}', {{ loop.index0 }})"
+                    data-index="{{ loop.index0 }}"
+                >
+            </figure>
+        {% endfor %}
+    </div>
+
+    <!-- Full-Screen Modal -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center hidden py-12 px-8">
+        <button class="absolute top-4 right-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="closeModal()">×</button>
+        <img id="modalImage" src="" alt="Full Screen Image" class="max-w-full max-h-full" style="max-height: calc(100vh - 6rem);">
+        <!-- Navigation Arrows -->
+        <button id="prevArrow" class="absolute left-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="showPrevImage()">‹</button>
+        <button id="nextArrow" class="absolute right-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="showNextImage()">›</button>
+    </div>
+</section>
+
+<script>
+    let images = Array.from(document.querySelectorAll('.gallery-grid img')); // Collect all images in the gallery
+    let currentIndex = 0; // Track the current index
+    let imagePaths = images.map(img => img.getAttribute('onclick').match(/'([^']+)'/)[1]); // Extract full-res paths from onclick
+
+    // Open the modal and display the clicked full-resolution image
+    function openModal(fullResImageSrc, index) {
+        document.getElementById('imageModal').style.display = 'flex';
+        document.getElementById('modalImage').src = fullResImageSrc; // Load full-resolution image
+        currentIndex = index;
+        document.addEventListener('keydown', handleKeydown); // Add event listener for key navigation
+    }
+
+    // Close the modal and remove the keydown listener
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+        document.removeEventListener('keydown', handleKeydown);
+    }
+
+    // Show the previous image
+    function showPrevImage() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        document.getElementById('modalImage').src = imagePaths[currentIndex];
+    }
+
+    // Show the next image
+    function showNextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        document.getElementById('modalImage').src = imagePaths[currentIndex];
+    }
+
+    // Handle arrow key navigation inside the modal
+    function handleKeydown(event) {
+        if (event.key === 'ArrowRight') {
+            showNextImage();
+        } else if (event.key === 'ArrowLeft') {
+            showPrevImage();
+        } else if (event.key === 'Escape') {
+            closeModal();
+        }
+    }
+</script>
+{% endblock %}

@@ -1,247 +1,481 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-171441624-1"></script>
-	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-
-	  gtag('config', 'UA-171441624-1');
-	</script>
-
-    <!-- Standard Meta -->
-    <meta charset="utf-8" />
-	<meta http-equiv="content-type" content="text/html; charset=utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Site Properities -->
-    <title>velovivre - ein Blog über alles mit Radsport</title>
-	<meta name="generator" content="Pelican" />
-    <meta property="og:site_name" content="velovivre" />
-    <meta property="og:locale" content="de" />
-    <meta name="description" content="Ein Blog über Radsport. Training & Rennen, Daten & Fakten, Emotionen und die Schönheit des Radsports. Egal ob MTB, Rennrad, Cross, Gravel  oder eCycling.">
-    <meta property="og:title" content="velovivre" />
-    <meta property="og:url" content="https://www.velovivre.de"/>
-    <meta property="og:description" content=" Ein Blog über Radsport. Training & Rennen, Daten & Fakten, Emotionen und die Schönheit des Radsports. Egal ob MTB, Rennrad, Cross, Gravel  oder eCycling." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@bnjmnschwn">
-    <meta name="twitter:title" content="velovivre">
-    <meta name="twitter:description" content="Ein Blog über Radsport. Training & Rennen, Daten & Fakten, Emotionen und die Schönheit des Radsports. Egal ob MTB, Rennrad, Cross, Gravel  oder eCycling.">
-
-	<script src="https://kit.fontawesome.com/c556b1bf0b.js" crossorigin="anonymous"></script>
-	<link href="https://fonts.googleapis.com/css?family=Josefin%20Sans" rel="stylesheet">
-	<link rel="stylesheet" type="text/css" href="https://www.velovivre.de/theme/css/style.css">
-	<link rel="stylesheet" type="text/css" href="https://www.velovivre.de/theme/css/youtube.css">
-	<link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-	<script src="https://www.velovivre.de/tipuesearch_content.js"></script>
-	<link rel="stylesheet" href="https://www.velovivre.de/theme/css/tipuesearch.css"/> 
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/Tipue-Search/5.0.0/tipuesearch_set.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/Tipue-Search/5.0.0/tipuesearch.js"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.4.0/chart.min.js" integrity="sha512-JxJpoAvmomz0MbIgw9mx+zZJLEvC6hIgQ6NcpFhVmbK1Uh5WynnRTTSGv3BTZMNBpPbocmdSJfldgV5lVnPtIw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-	<script>
-	function openNav() {
-  	document.getElementById("navbar").style.display = "block";
-  	document.getElementById("menutoggle").style.display = "none";	
-  }
-
-	function closeNav() {
-  	document.getElementById("navbar").style.display = "none";
-  	document.getElementById("menutoggle").style.display = "block";
-	}
-	</script>
-
-	<script>
-		// Open the full screen search box
-	function openSearch() {
-	  document.getElementById("myOverlay").style.display = "block";
-	}
-
-	// Close the full screen search box
-	function closeSearch() {
-	  document.getElementById("myOverlay").style.display = "none";
-	}
-	</script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bnjmn.schwn.com</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@1.14.1/dist/full.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #0a0a0a;
+            --muted: rgba(10, 10, 10, 0.45);
+        }
+        html.dark {
+            --bg: #0a0a0a;
+            --fg: #f5f5f5;
+            --muted: rgba(245, 245, 245, 0.45);
+        }
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background-color: var(--bg);
+            color: var(--fg);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .brand {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+        }
+        .muted {
+            color: var(--muted);
+        }
+        .theme-toggle {
+            display: inline-flex;
+            align-items: center;
+            border: none;
+            background: none;
+            padding: 0;
+            cursor: pointer;
+            color: inherit;
+            outline: none;
+        }
+        .theme-toggle:focus,
+        .theme-toggle:focus-visible,
+        .theme-toggle:active {
+            outline: none;
+            box-shadow: none;
+        }
+        .theme-toggle svg {
+            width: 1.1em;
+            height: 1.1em;
+        }
+        /* Ensure the menu items are hidden by default and appear on menu toggle */
+        .menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95); /* Semi-transparent background */
+            z-index: 50;
+            overflow: auto;
+            padding-top: 60px; /* To account for the height of the header */
+            transition: opacity 0.3s ease;
+        }
+        .menu-active {
+            display: block;
+        }
+        /* Basic styles for the burger menu */
+        .burger-menu {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+        }
+        /* This rule has the same specificity as Tailwind's .md\:hidden and loads after it,
+           so it would otherwise win the cascade and keep the burger visible on desktop. */
+        @media (min-width: 768px) {
+            .burger-menu {
+                display: none;
+            }
+        }
+        .burger-menu div {
+            background: var(--fg);
+            height: 3px;
+            width: 30px;
+            margin: 4px 0;
+            transition: 0.3s;
+        }
+        .burger-menu.active div:nth-child(1) {
+            transform: rotate(45deg) translateY(7px);
+        }
+        .burger-menu.active div:nth-child(2) {
+            opacity: 0;
+        }
+        .burger-menu.active div:nth-child(3) {
+            transform: rotate(-45deg) translateY(-7px);
+        }
+        /* Menu items styling */
+        .menu ul {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            list-style-type: none;
+            padding: 0;
+        }
+        .menu ul li {
+            margin: 20px 0;
+        }
+        .menu ul li a,
+        .menu ul li button {
+            font-family: 'Space Mono', monospace;
+            color: white;
+            background: none;
+            border: none;
+            padding: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .menu ul li a:hover,
+        .menu ul li button:hover {
+            opacity: 0.5;
+        }
+    </style>
 </head>
 <body>
+    <!-- Header: inline nav on tablet/desktop, burger menu on mobile -->
+    <header class="px-6 py-6 md:px-12 md:py-8 flex justify-between items-center">
+        <h1 class="brand text-xl md:text-2xl tracking-tight"><a href="/">bnjmn.schwn.com</a></h1>
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="/about/" class="text-sm tracking-wide opacity-60 hover:opacity-100 transition-opacity duration-200">About</a>
+            <a href="/photography/" class="text-sm tracking-wide opacity-60 hover:opacity-100 transition-opacity duration-200">Photography</a>
+            <button type="button" class="theme-toggle text-sm tracking-wide opacity-60 hover:opacity-100 transition-opacity duration-200"></button>
+        </nav>
+        <div class="burger-menu" id="burgerMenu">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </header>
 
-<!-- Header w/ site title & social icons -->
-	<span id="menutoggle" onclick="openNav()"><i class="fas fa-bars"></i></span>
-	<h1 class="sitetitle"><a href="https://www.velovivre.de">velovivre</a></h1>
-	<a onclick="openSearch()" class="search"><i class="fas fa-search"></i></a>
+    <!-- Full-Screen Menu -->
+    <nav class="menu" id="menu">
+        <ul>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/photography/">Photography</a></li>
+            <li><button type="button" class="theme-toggle"></button></li>
+        </ul>
+    </nav>
 
-	<div class="social">
-			<a href="https://instagram.com/bnjmnschwn" target=_blank class="social-icons"><i class="fab fa-instagram"></i></a>
-			<a href="https://twitter.com/bnjmnschwn" target=_blank class="social-icons"><i class="fab fa-twitter"></i></a>
-			<a href="https://www.strava.com/athletes/1292066" target=_blank class="social-icons"><i class="fab fa-strava"></i></a>
-			<a href="https://www.linkedin.com/in/benjamin-schwan/" target=_blank class="social-icons"><i class="fab fa-linkedin"></i></a>
-			<a href="mailto:hello@velovivre.de" target=_blank class="social-icons"><i class="fas fa-envelope"></i></a>
-	</div>
+    <!-- Main Content -->
+    <main>
+<style>
+    /* Tailwind 2.x has no columns-/break-inside-* utilities, so the masonry layout is done in plain CSS */
+    .gallery-grid {
+        column-count: 2;
+        column-gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+        .gallery-grid { column-count: 2; }
+    }
+    @media (min-width: 768px) {
+        .gallery-grid { column-count: 3; }
+    }
+    @media (min-width: 1024px) {
+        .gallery-grid { column-count: 5; column-gap: 1.25rem; }
+    }
+    .gallery-grid figure {
+        break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+        margin: 0 0 0.5rem;
+        overflow: hidden;
+    }
+    @media (min-width: 1024px) {
+        .gallery-grid figure { margin-bottom: 1.25rem; }
+    }
+    .gallery-grid figure img {
+        display: block;
+        transition: filter 0.4s ease;
+    }
+    .gallery-grid figure:hover img {
+        filter: brightness(0.75);
+    }
+</style>
+<section class="px-6 py-10 md:px-12 md:py-16 lg:px-16">
+    <!-- Masonry layout: images keep their original aspect ratio and wrap within the container -->
+    <div class="gallery-grid">
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-01.jpg"
+                    alt="BS-01.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-01.jpg', 0)"
+                    data-index="0"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-02.jpg"
+                    alt="BS-02.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-02.jpg', 1)"
+                    data-index="1"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-03.jpg"
+                    alt="BS-03.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-03.jpg', 2)"
+                    data-index="2"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-04.jpg"
+                    alt="BS-04.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-04.jpg', 3)"
+                    data-index="3"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-05.jpg"
+                    alt="BS-05.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-05.jpg', 4)"
+                    data-index="4"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-06.jpg"
+                    alt="BS-06.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-06.jpg', 5)"
+                    data-index="5"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-07.jpg"
+                    alt="BS-07.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-07.jpg', 6)"
+                    data-index="6"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-08.jpg"
+                    alt="BS-08.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-08.jpg', 7)"
+                    data-index="7"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-09.jpg"
+                    alt="BS-09.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-09.jpg', 8)"
+                    data-index="8"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-10.jpg"
+                    alt="BS-10.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-10.jpg', 9)"
+                    data-index="9"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-11.jpg"
+                    alt="BS-11.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-11.jpg', 10)"
+                    data-index="10"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-12.jpg"
+                    alt="BS-12.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-12.jpg', 11)"
+                    data-index="11"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-13.jpg"
+                    alt="BS-13.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-13.jpg', 12)"
+                    data-index="12"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-14.jpg"
+                    alt="BS-14.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-14.jpg', 13)"
+                    data-index="13"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-15.jpg"
+                    alt="BS-15.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-15.jpg', 14)"
+                    data-index="14"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-16.jpg"
+                    alt="BS-16.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-16.jpg', 15)"
+                    data-index="15"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-17.jpg"
+                    alt="BS-17.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-17.jpg', 16)"
+                    data-index="16"
+                >
+            </figure>
+            <figure>
+                <img
+                    src="/static/thumbnails/BS-18.jpg"
+                    alt="BS-18.jpg"
+                    class="w-full h-auto cursor-pointer"
+                    onclick="openModal('/static/images/BS-18.jpg', 17)"
+                    data-index="17"
+                >
+            </figure>
+    </div>
 
-<!-- Content -->
-	<div class="content">
+    <!-- Full-Screen Modal -->
+    <div id="imageModal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center hidden py-12 px-8">
+        <button class="absolute top-4 right-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="closeModal()">×</button>
+        <img id="modalImage" src="" alt="Full Screen Image" class="max-w-full max-h-full" style="max-height: calc(100vh - 6rem);">
+        <!-- Navigation Arrows -->
+        <button id="prevArrow" class="absolute left-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="showPrevImage()">‹</button>
+        <button id="nextArrow" class="absolute right-4 text-white text-3xl opacity-70 hover:opacity-100 transition-opacity duration-200" onclick="showNextImage()">›</button>
+    </div>
+</section>
 
-<h2 class="headline"><a href="https://www.velovivre.de/2021/07/das-olympische-mtb-rennen-tokyo2020/">Das Olympische MTB Rennen #Tokyo2020</a></h2>
-<p class="details">22 Jul 2021 | <a href="https://www.velovivre.de/category/cross-country/">Cross Country</a>, <a href="https://www.velovivre.de/category/mountainbike/">Mountainbike</a>, <a href="https://www.velovivre.de/category/rennen/">Rennen</a></p>
+<script>
+    let images = Array.from(document.querySelectorAll('.gallery-grid img')); // Collect all images in the gallery
+    let currentIndex = 0; // Track the current index
+    let imagePaths = images.map(img => img.getAttribute('onclick').match(/'([^']+)'/)[1]); // Extract full-res paths from onclick
 
-<p><p>Morgen werden die Olympischen Spiele in Tokyo offiziell eröffnet. 
-Trotz aller (berechtigter) Kritik an IOC, den Olympischen Spielen generell und einer Austragung mitten in einer Pandemie muss ich zugeben, dass ich mich auf die Olympischen Spiele freue - sie sind und bleiben einfach etwas Besonderes. </p>
-<p>Besonders freue ich mich natürlich auf die Radsport-Events und ganz speziell auf das Olympische Mountainbike Rennen. Im folgenden habe ich alle Informationen zum Rennen zusammengestellt.</p>
-<h3>Termin</h3>
-<p>Das Männer-Rennen findet am Montag, 26. Juli um 8 Uhr MESZ statt.<br>
-Das Frauen-Rennen am Dienstag, 27. Juli ebenfalls um 8 Uhr MESZ.</p>
-<h3>Strecke</h3>
-<p>Das Rennen wird auf dem künstlich angelegten Kurs in Izu City in der Provinz Shizuoka ausgetragen. Die Strecke misst 4,1 km mit ca. 150 hm.</p>
-<p><img alt="Izu MTB Strecke" src="https://gtimg.tokyo2020.org/image/private/f_auto/production/ftjyg0wipzk6rckn8bqe"></p>
-<p>Im Laufe der letzten Woche konnte man über Social Media bereits einige Eindrücke von den Olympischen Spielen und der Strecke in Izu City erlangen. Den besten Eindruck bekommt man mMn. aber über dieses Video vom Test-Event in 2019:</p>
-<div class="youtube youtube-16x9">
-    <iframe src="https://www.youtube.com/embed/DUIqbTG4hKE" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
+    // Open the modal and display the clicked full-resolution image
+    function openModal(fullResImageSrc, index) {
+        document.getElementById('imageModal').style.display = 'flex';
+        document.getElementById('modalImage').src = fullResImageSrc; // Load full-resolution image
+        currentIndex = index;
+        document.addEventListener('keydown', handleKeydown); // Add event listener for key navigation
+    }
 
-<p>Die Strecke sieht an den meisten Stellen sehr smooth aus, dann gibt es allerdings auch einige richtig ruppige Rockgardens und ein paar sehr große Sprünge. Insgesamt scheint die Strecke aber dennoch ziemlich flowig zu sein. Interessant finde ich, dass es an mehreren Stellen verschiedene Linien gibt, die z.T. sehr weit voneinander weg gehen. Aus der Karte/dem Video ist leider nicht ersichtlich, ob es sich dabei um A- und B-Linie handelt oder um normale Alternativen auf der Strecke.</p>
-<h3>Starter</h3>
-<p>Insgesamt werden 76 FahrerInnen aus 35 verschiedenen Nationen an der Startlinie der MTB Cross Country Rennen stehen. Sowohl bei den Damen, als auch bei den Herren werden 38 SportlerInnen am Start stehen.<br>
-Zu den Top-Favoriten zählen bei den Damen Loana Lecomte (FRA), Pauline Ferrand-Prevot (FRA), Jenny Rissveds (SWE), Jolanda Neff (SUI) &amp; Kate Courtney (USA).<br>
-Bei den Herren wird kein Weg an den Superstarts Tom Pidcock (GBR), Mathieu van der Poel (NED) und Nino Schurter (SUI) vorbei führen. Darüber hinaus muss mit dem Überflieger der Saison Mathias Flückiger (SUI), Henrique Avancini (BRA) und dem amtierenden Weltmeister Jordan Sarrou (FRA) gerechnet werden.<br>
-Die deutschen Starter zählen nicht zu den Top-Favoriten. Hier stehen bei den Damen Elisabeth Brandau und Ronja Eibl am Start. Für beide sind es die ersten Olympischen Spiele. Eine Top15 Platzierung sollte hier durchaus realistisch sein.<br>
-Bei den Herren starten Manuel Fumic und Maximilian Brandl für Deutschland. Wenn sie ihre Leistung abrufen können, sollte auch bei den Herren eine Top15 - 20 Platzierung möglich sein.</p>
-<p>Die komplette Startliste für die Olympischen Rennen kann <a href="https://www.xcodata.com/olympics/tokyo-2020/">hier</a> eingesehen werden.</p>
-<h3>Übertragung</h3>
-<p>ARD/ZDF übertragen beide Rennen ab 7:55 Uhr MESZ im <a href="https://tokio.sportschau.de/tokio2020/live/livestreams180.html">Livestream auf Sportschau.de</a><br>
-Wer den Eurosportplayer aboniert hat, kann die Rennen auch dort ab 8:00 Uhr MESZ im <a href="https://www.eurosportplayer.com/olympics/schedule">Stream</a> schauen.</p>
-<h3>Ergebnisse</h3>
-<p>Sobald verfügbar, werden die Ergebnisse hier dargestellt:  </p>
-<iframe src="https://www.xcodata.com/embed/race/4802" width="360px" height="500px" frameborder=0></iframe></p>
-<p class="details"><a href="https://www.velovivre.de/tag/mtb/" class="tags">#MTB</a> <a href="https://www.velovivre.de/tag/xco/" class="tags">#XCO</a> <a href="https://www.velovivre.de/tag/rennen/" class="tags">#Rennen</a> <a href="https://www.velovivre.de/tag/olympia/" class="tags">#Olympia</a></p>
-<hr>
+    // Close the modal and remove the keydown listener
+    function closeModal() {
+        document.getElementById('imageModal').style.display = 'none';
+        document.removeEventListener('keydown', handleKeydown);
+    }
 
-<h2 class="headline"><a href="https://www.velovivre.de/2021/06/in-case-you-missed-it-062021/">In Case You Missed It 06/2021</a></h2>
-<p class="details">30 Jun 2021 | <a href="https://www.velovivre.de/category/allgemein/">Allgemein</a>, <a href="https://www.velovivre.de/category/radszene/">Radszene</a></p>
+    // Show the previous image
+    function showPrevImage() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        document.getElementById('modalImage').src = imagePaths[currentIndex];
+    }
 
-<p><p>Ein weiterer Monat liegt hinter uns. Zeit nochmal auf Highlights im Juni zurück zu blicken: eine kleine, aber feine Auswahl lesenswerter Blogs, Artikel &amp; Bücher, hörenswerter Podcasts, sehenswerter Videos &amp; Fotos als Fundstücke des Monats. Viel Spaß damit!</p>
-<h3>Besenwagen Tour de France Preview</h3>
-<p>Zwar läuft die Tour de France bereits, aber die wie immer - mehr oder weniger - fundierte Tour de France-Vorschau der Jungs vom Besenwagen ist dennoch absolut hörenswert. </p>
-<iframe src="https://open.spotify.com/embed/episode/3t0MLwudRoaefFemigsb9o" width="100%" height="232" frameBorder="0" allowtransparency="true" allow="encrypted-media"></iframe>
+    // Show the next image
+    function showNextImage() {
+        currentIndex = (currentIndex + 1) % images.length;
+        document.getElementById('modalImage').src = imagePaths[currentIndex];
+    }
 
-<h3>Bike Check: Loana Lecomte's Massi (englisch)</h3>
-<p>MTB Seriengewinnerin Loana Lecomtes Bike war bei <a href="https://www.pinkbike.com/news/bike-check-loana-lecomtes-winning-massi-aire-sl.html">Pinkbike im Bike-Check</a>. Auch wenn das Rad (auf den ersten Blick) nicht besonders wirkt, so gibt es doch ein paar Details, welche zumindest bemerkenswert sind. </p>
-<h3>Interview: Specialized Sponsorship Manager Benno Willeit (englisch)</h3>
-<p>Ebenfalls auf Pinkbike erschien ein sehr <a href="https://www.pinkbike.com/news/interview-specialized-sponsorship-boss-benno-willeit.html">ausführliches und interessantes Interview mit Benno Willeit</a>. Benno ist Sponsorship Mananger für Specialized und seit dieser Saison auch wieder als Manager im Specialized Factory Team tätig. Im Interview erzählt Benno viel über die Hintergründe im Team, die Dynamik und welche Faktoren in die Entscheidung einfließen eine/n Fahrer/in zu sponsoren. </p>
-<h3>Mit dem Gravelbike von Koblenz ins Saarland</h3>
-<p>Michelle ist vor kurzem mit ihrem Gravel-Bike <a href="https://cyclingsunday.com/mit-dem-gravelbike-von-koblenz-ins-saarland/">von Koblenz zurück ins Saarland gefahren</a> und hat - wie üblich - das ganze sehr schön bebildert und beschrieben in einem Blogpost. 2019 bin ich (eine ähnliche Strecke) vom <a href="https://www.strava.com/activities/2590977548">Saarland über Koblenz nach Köln</a> gefahren - allerdings mit dem Rennrad. Die Strecke hat es - auch wenn es z.T. anders wirkt - wirklich in sich. Daher: Chapeau vor der Leistung!</p>
-<h3>Schlafforschung im Radsport</h3>
-<p>Die Jungs der PROBIKE Academy haben sich einem Dauerthema im Sport angenommen: Schlaf im (Rad)Sport. 
-Herausgekommen ist ein sehr anschauliches &amp; lehrreiches Video über eines der meiner Meinung nach unterschätzten Themen im Sport. Unbedingt anschauen!</p>
-<div class="youtube youtube-16x9">
-<iframe src="https://www.youtube.com/embed/7SqcF5sl8m4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div></p>
-<p class="details"><a href="https://www.velovivre.de/tag/icymi/" class="tags">#ICYMI</a> <a href="https://www.velovivre.de/tag/szene/" class="tags">#Szene</a> <a href="https://www.velovivre.de/tag/radsport/" class="tags">#Radsport</a></p>
-<hr>
+    // Handle arrow key navigation inside the modal
+    function handleKeydown(event) {
+        if (event.key === 'ArrowRight') {
+            showNextImage();
+        } else if (event.key === 'ArrowLeft') {
+            showPrevImage();
+        } else if (event.key === 'Escape') {
+            closeModal();
+        }
+    }
+</script>
+    </main>
 
-<h2 class="headline"><a href="https://www.velovivre.de/2021/04/uci-regelupdate/">UCI Regelupdate</a></h2>
-<p class="details">06 Apr 2021 | <a href="https://www.velovivre.de/category/radszene/">Radszene</a>, <a href="https://www.velovivre.de/category/rennrad/">Rennrad</a>, <a href="https://www.velovivre.de/category/rennen/">Rennen</a></p>
+    <!-- Optional Footer -->
+    <footer class="px-6 py-10 md:px-12 text-center">
+        <p class="text-xs tracking-wide muted">&copy; bnjmn.schwn.com</p>
+    </footer>
 
-<p><p>Am Wochenende fand die Ronde van Vlaanderen statt und der geneigte Radsport-Fan wurde mit Sicherheit nicht enttäuscht. Van der Poel, van Aert, Alaphilippe, Asgreen &amp; Co. haben das Rennen sehr spannend gemacht und uns Fans wurde genau der fantastische Radsport-Tag geliefert, den viele sich im Vorfeld herbeigesehnt hatten.</p>
-<p>Neben dem rein sportlichen war die Flandern-Rundfahrt aber auch das erste große Rennen, seit die neuen UCI Regeln offiziell in Kraft getreten waren (Stichtag war der 1.4.21). Viele hofften bei den angekündigten neuen Regeln immer noch darauf, dass die UCI am 1.4. sagt "April, April!" - doch keine neuen Regeln... aber wir wurden enttäuscht und die neuen Regeln traten ab 1.4. offiziell in Kraft.</p>
-<h3>Neue Regeln?</h3>
-<p>Wer es verpasst haben sollte, hier in aller Kürze die neuen Regeln:</p>
-<ul>
-<li>Verbot des Supertuck</li>
-<li>Verbot der Aero-Position auf dem Rennrad</li>
-<li>Littering-Verbot (Müll wegwerfen)</li>
-</ul>
-<h3>Littering</h3>
-<p>Nun wurde v.a. über die ersten beiden Punkte bereits seit längerer Zeit ausführlich und, meiner Meinung nach auch zu recht, sehr umstritten diskutiert. Daher möchte ich an dieser Stelle gar nicht weiter darauf eingehen. Sondern mich hat beim schauen der Flandern-Rundfahrt - und in den letzten beiden Tagen - v.a. der letzte Punkt beschäftigt.</p>
-<p>Prinzipiell ist es natürlich gut wenn die UCI die Fahrer zwingt sich in ihrer Rolle als Vorbild auch entsprechend zu verhalten - nämlich keinen Müll zu hinterlassen.
-Jedoch ist die Auslegung der Regel meiner Meinung nach etwas fragwürdig. </p>
-<p>Bei der "Ronde" hat Michael Schär (AG2R), nach etwa 100 km seine leere Trinkflasche einem Fan am Streckenrand zugeworfen:</p>
-<blockquote class="twitter-tweet"><p lang="en" dir="ltr">When you realize you forgot new UCI regulations. <a href="https://t.co/A9icwa1FIX">pic.twitter.com/A9icwa1FIX</a></p>&mdash; Cycling out of context (@OutOfCycling) <a href="https://twitter.com/OutOfCycling/status/1378672619440984072?ref_src=twsrc%5Etfw">April 4, 2021</a></blockquote>
+    <!-- JavaScript for Burger Menu -->
+    <script>
+        // Theme toggle: reads saved preference, falls back to OS setting, persists changes
+        (function () {
+            const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>';
+            const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
 
-<p><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></p>
-<p>Laut neuer UCI-Regel ist das wergwerfen von Müll - und dazu zählen auch Radflaschen - aber seit dem 1.4. nur noch in sogenannten "Littering Zones" gestattet. Geahndet werden kann das illegale entsorgen mit einer Zeitstrafe oder, z.B. bei Eintagesrennen, sogar zur Disqualifikation führen. So geschehen im Falle von Michael Schär. </p>
-<p>Nun kann man sagen: Regel ist Regel, da muss er sich halt dran halten. 
-An dieser Stelle macht es sich die UCI aber, finde ich, zu einfach. Im Straßenradsport ist es lange Tradition (was nicht immer zwangsläufig gut sein muss), dass Fans, und dazu zählen v.a. Kinder, die weggeworfenen Radflaschen als Souvenirs aufsammeln und wie Trophäen behandeln.</p>
-<p>Ich selbst erinnere mich noch an die Deutsche Meisterschaft irgendwann Ende der 1990er in St. Wendel, als ich eine Flasche von Grischa Niermann (den ich damals gar nicht kannte), aufgesammelt habe. Neben der Tatsache, dass ich den großen Erik Zabel live und wahrhaftig nur 2 m von mir entfernt hab stehen sehen, war das ergattern dieser Trinkflasche das mit Abstand Beste an dem ganzen Tag. Eine ganz ähnliche Story veröffentlichte Michael Schär am folgenden Tag auf seiner Instagram-Seite:</p>
-<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/CNRl0X8Adjr/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="13" style=" background:#FFF; border:0; border-radius:3px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);"><div style="padding:16px;"> <a href="https://www.instagram.com/p/CNRl0X8Adjr/?utm_source=ig_embed&amp;utm_campaign=loading" style=" background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank"> <div style=" display: flex; flex-direction: row; align-items: center;"> <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div></div></div><div style="padding: 19% 0;"></div> <div style="display:block; height:50px; margin:0 auto 12px; width:50px;"><svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg" xmlns:xlink="https://www.w3.org/1999/xlink"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.887 530.342,50 C530.342,44.114 535.114,39.342 541,39.342 C546.887,39.342 551.658,44.114 551.658,50 C551.658,55.887 546.887,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886 M565.378,62.101 C565.244,65.022 564.756,66.606 564.346,67.663 C563.803,69.06 563.154,70.057 562.106,71.106 C561.058,72.155 560.06,72.803 558.662,73.347 C557.607,73.757 556.021,74.244 553.102,74.378 C549.944,74.521 548.997,74.552 541,74.552 C533.003,74.552 532.056,74.521 528.898,74.378 C525.979,74.244 524.393,73.757 523.338,73.347 C521.94,72.803 520.942,72.155 519.894,71.106 C518.846,70.057 518.197,69.06 517.654,67.663 C517.244,66.606 516.755,65.022 516.623,62.101 C516.479,58.943 516.448,57.996 516.448,50 C516.448,42.003 516.479,41.056 516.623,37.899 C516.755,34.978 517.244,33.391 517.654,32.338 C518.197,30.938 518.846,29.942 519.894,28.894 C520.942,27.846 521.94,27.196 523.338,26.654 C524.393,26.244 525.979,25.756 528.898,25.623 C532.057,25.479 533.004,25.448 541,25.448 C548.997,25.448 549.943,25.479 553.102,25.623 C556.021,25.756 557.607,26.244 558.662,26.654 C560.06,27.196 561.058,27.846 562.106,28.894 C563.154,29.942 563.803,30.938 564.346,32.338 C564.756,33.391 565.244,34.978 565.378,37.899 C565.522,41.056 565.552,42.003 565.552,50 C565.552,57.996 565.522,58.943 565.378,62.101 M570.82,37.631 C570.674,34.438 570.167,32.258 569.425,30.349 C568.659,28.377 567.633,26.702 565.965,25.035 C564.297,23.368 562.623,22.342 560.652,21.575 C558.743,20.834 556.562,20.326 553.369,20.18 C550.169,20.033 549.148,20 541,20 C532.853,20 531.831,20.033 528.631,20.18 C525.438,20.326 523.257,20.834 521.349,21.575 C519.376,22.342 517.703,23.368 516.035,25.035 C514.368,26.702 513.342,28.377 512.574,30.349 C511.834,32.258 511.326,34.438 511.181,37.631 C511.035,40.831 511,41.851 511,50 C511,58.147 511.035,59.17 511.181,62.369 C511.326,65.562 511.834,67.743 512.574,69.651 C513.342,71.625 514.368,73.296 516.035,74.965 C517.703,76.634 519.376,77.658 521.349,78.425 C523.257,79.167 525.438,79.673 528.631,79.82 C531.831,79.965 532.853,80.001 541,80.001 C549.148,80.001 550.169,79.965 553.369,79.82 C556.562,79.673 558.743,79.167 560.652,78.425 C562.623,77.658 564.297,76.634 565.965,74.965 C567.633,73.296 568.659,71.625 569.425,69.651 C570.167,67.743 570.674,65.562 570.82,62.369 C570.966,59.17 571,58.147 571,50 C571,41.851 570.966,40.831 570.82,37.631"></path></g></g></g></svg></div><div style="padding-top: 8px;"> <div style=" color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;"> Sieh dir diesen Beitrag auf Instagram an</div></div><div style="padding: 12.5% 0;"></div> <div style="display: flex; flex-direction: row; margin-bottom: 14px; align-items: center;"><div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(0px) translateY(7px);"></div> <div style="background-color: #F4F4F4; height: 12.5px; transform: rotate(-45deg) translateX(3px) translateY(1px); width: 12.5px; flex-grow: 0; margin-right: 14px; margin-left: 2px;"></div> <div style="background-color: #F4F4F4; border-radius: 50%; height: 12.5px; width: 12.5px; transform: translateX(9px) translateY(-18px);"></div></div><div style="margin-left: 8px;"> <div style=" background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 20px; width: 20px;"></div> <div style=" width: 0; height: 0; border-top: 2px solid transparent; border-left: 6px solid #f4f4f4; border-bottom: 2px solid transparent; transform: translateX(16px) translateY(-4px) rotate(30deg)"></div></div><div style="margin-left: auto;"> <div style=" width: 0px; border-top: 8px solid #F4F4F4; border-right: 8px solid transparent; transform: translateY(16px);"></div> <div style=" background-color: #F4F4F4; flex-grow: 0; height: 12px; width: 16px; transform: translateY(-4px);"></div> <div style=" width: 0; height: 0; border-top: 8px solid #F4F4F4; border-left: 8px solid transparent; transform: translateY(-4px) translateX(8px);"></div></div></div> <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center; margin-bottom: 24px;"> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 224px;"></div> <div style=" background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 144px;"></div></div></a><p style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;"><a href="https://www.instagram.com/p/CNRl0X8Adjr/?utm_source=ig_embed&amp;utm_campaign=loading" style=" color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px; text-decoration:none;" target="_blank">Ein Beitrag geteilt von Michael Schär (@michaelschaer)</a></p></div></blockquote>
+            const root = document.documentElement;
+            const toggles = document.querySelectorAll('.theme-toggle');
+            const stored = localStorage.getItem('theme');
+            let theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-<p><script async src="//www.instagram.com/embed.js"></script></p>
-<p>So sehr ich die Bestrebungen der UCI um Umweltschutz und ein "grüneres Image" auch teile, so falsch finde ich es, dass die UCI hier Fahrer und Fans "bestraft".</p>
-<p>Das Beste am Radsport ist die unmittelbare Nähe zu den SportlerInnen, die sich u.a. auch dadurch manifestiert, dass man - mit etwas Glück - solche Souvenirs von einem Rennen mit nach Hause nehmen kann. </p>
-<p>Ich hoffe, dass sich genügend Widerstand formiert und die Regel - zumindest für das offensichtliche wegwerfen von Flaschen zu Fans - wieder gelockert wird.</p></p>
-<p class="details"><a href="https://www.velovivre.de/tag/radsport/" class="tags">#Radsport</a> <a href="https://www.velovivre.de/tag/rennrad/" class="tags">#Rennrad</a> <a href="https://www.velovivre.de/tag/rennen/" class="tags">#Rennen</a> <a href="https://www.velovivre.de/tag/uci/" class="tags">#UCI</a></p>
+            function applyTheme(next) {
+                theme = next;
+                root.classList.toggle('dark', theme === 'dark');
+                toggles.forEach((toggle) => {
+                    toggle.innerHTML = theme === 'dark' ? sunIcon : moonIcon;
+                    toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+                });
+            }
 
+            toggles.forEach((toggle) => {
+                toggle.addEventListener('click', () => {
+                    applyTheme(theme === 'dark' ? 'light' : 'dark');
+                    localStorage.setItem('theme', theme);
+                });
+            });
 
-<div class="pagination">
-  <a class="pagebutton" href="https://www.velovivre.de/index2.html">
-    <i class="fa fa-angle-left"></i> ältere Beiträge</a>
-</div>
+            applyTheme(theme);
+        })();
 
-	</div>
+        const burgerMenu = document.getElementById('burgerMenu');
+        const menu = document.getElementById('menu');
 
-<!-- Menu w/ Links, Categories & Blogroll -->
-	<div id="navbar">
-		<div class="menubox">
-			<a class="closenav" onclick="closeNav()"><i class="fas fa-times fa-lg" style="margin-bottom: 1.5em"></i></a>
-				<p><a class="navlink" href="https://www.velovivre.de/ueber">Über</a></p>
-				<p><a class="navlink" href="https://www.velovivre.de/datenschutzerklarung">Datenschutzerklärung</a></p>
-				<p><a class="navlink" href="https://www.velovivre.de/impressum">Impressum</a></p>
-		</div>
+        function toggleMenu() {
+            burgerMenu.classList.toggle('active');
+            menu.classList.toggle('menu-active');
+        }
 
-		<br>
+        burgerMenu.addEventListener('click', toggleMenu);
 
-		<div class="box">
-		<p class="menutitle">Kategorien</p>
-				<a href="https://www.velovivre.de/category/allgemein/" class="blogroll">Allgemein</a>
-				<a href="https://www.velovivre.de/category/bikepacking/" class="blogroll">Bikepacking</a>
-				<a href="https://www.velovivre.de/category/cross-country/" class="blogroll">Cross Country</a>
-				<a href="https://www.velovivre.de/category/cyclocross/" class="blogroll">Cyclocross</a>
-				<a href="https://www.velovivre.de/category/do-it-yourself/" class="blogroll">Do it yourself</a>
-				<a href="https://www.velovivre.de/category/ecycling/" class="blogroll">eCycling</a>
-				<a href="https://www.velovivre.de/category/ernahrung/" class="blogroll">Ernährung</a>
-				<a href="https://www.velovivre.de/category/literatur/" class="blogroll">Literatur</a>
-				<a href="https://www.velovivre.de/category/literaturtipp/" class="blogroll">Literaturtipp</a>
-				<a href="https://www.velovivre.de/category/mountainbike/" class="blogroll">Mountainbike</a>
-				<a href="https://www.velovivre.de/category/radszene/" class="blogroll">Radszene</a>
-				<a href="https://www.velovivre.de/category/rennen/" class="blogroll">Rennen</a>
-				<a href="https://www.velovivre.de/category/rennrad/" class="blogroll">Rennrad</a>
-				<a href="https://www.velovivre.de/category/training-co/" class="blogroll">Training & Co</a>
-				<a href="https://www.velovivre.de/category/weltcup/" class="blogroll">Weltcup</a>
-		</div>
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                if (menu.classList.contains('menu-active')) {
+                    toggleMenu();  // Close menu if open
+                }
+            }
+        });
 
-		<div class="box">
-		<p class="menutitle">Blogroll</p>
-				<a href="https://www.xcodata.com" class="blogroll" target=_blank>xcodata.com</a>
-				<a href="https://www.unterlenker.com/" class="blogroll" target=_blank>unterlenker.com</a>
-				<a href="https://www.cyclingsunday.com" class="blogroll" target=_blank>cyclingsunday.com</a>
-				<a href="https://www.169k.net" class="blogroll" target=_blank>169k.net</a>
-				<a href="https://www.draussendrang.de" class="blogroll" target=_blank>draussendrang.de</a>
-				<a href="https://www.goodtimesroll.cc" class="blogroll" target=_blank>goodtimesroll.cc</a>
-				<a href="https://www.shutuplegs.de" class="blogroll" target=_blank>shutuplegs.de</a>
-				<a href="https://www.jacominasenkel.de" class="blogroll" target=_blank>jacominasenkel.de</a>
-				<a href="https://radelmaedchen.de/" class="blogroll" target=_blank>radelmaedchen.de</a>
-				<a href="https://pedalkultur.blog/" class="blogroll" target=_blank>pedalkultur.blog</a>
-			
-		</div>
-
-	</div>
-
-<!-- Full Page Search Box -->
-	<div id="myOverlay" class="overlay">
-	  <span class="closebtn" onclick="closeSearch()" title="Close Search"><i class="fas fa-times fa-lg"></i></span>
-	  <div class="overlay-content">
-	    <form action="https://www.velovivre.de/search.html">
-	    	<input type="text" name="q" placeholder="Search..." id="tipue_search_input" pattern=".{3,}" title="At least 3 characters" required>
-	    </form>
-	  </div>
-	</div>
-
-	<script>
-	        $(document).ready(function() {
-	             $('#tipue_search_input').tipuesearch();
-	        });
-	</script>
-
+        // Optional: Close menu when clicking outside of it
+        document.addEventListener('click', (event) => {
+            if (!menu.contains(event.target) && !burgerMenu.contains(event.target) && menu.classList.contains('menu-active')) {
+                toggleMenu();  // Close menu if clicked outside
+            }
+        });
+    </script>
 </body>
 </html>
